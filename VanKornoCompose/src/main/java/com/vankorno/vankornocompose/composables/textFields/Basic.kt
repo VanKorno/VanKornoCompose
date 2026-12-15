@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
+import com.vankorno.vankornocompose.actions.applyIf
 import com.vankorno.vankornocompose.values.MOD_StandardTextField
 import com.vankorno.vankornocompose.vm.VmText
 import com.vankorno.vankornohelpers.values.LibColors.BlackT30
@@ -75,22 +76,29 @@ fun LibBasicTextField(                            vmText: VmText,
     val textFieldContent: @Composable () -> Unit = {
         BasicTextField(
             state = vmText.value,
-            modifier = modifier.then(
-                if (enableFocusHandling) Modifier.focusRequester(requester).onFocusChanged {
-                    vmText.hasFocus.value = it.isFocused
-                    if (!it.isFocused) {
-                        val normalized = normalizeText(vmText.text)
-                        if (normalized != vmText.text) vmText.text = normalized
+            modifier = modifier
+                .applyIf(enableFocusHandling) {
+                    focusRequester(requester).onFocusChanged {
+                        vmText.hasFocus.value = it.isFocused
+                        
+                        if (!it.isFocused) {
+                            val normalized = normalizeText(vmText.text)
+                            
+                            if (normalized != vmText.text)
+                                vmText.text = normalized
+                        }
                     }
-                } else Modifier
-            ),
+                }
+            ,
             enabled = enabled,
             readOnly = readOnly,
             textStyle = textStyle,
             keyboardOptions = keyboardOptions,
             onKeyboardAction = keyboardActions ?: vmText.keyboardAction,
             lineLimits = lineLimits,
-            onTextLayout = { getResult -> getResult()?.let { onTextLayout(it) } },
+            onTextLayout = {
+                getResult -> getResult()?.let { onTextLayout(it) }
+            },
             interactionSource = interactionSource,
             cursorBrush = cursorBrush,
             inputTransformation = vmText.inputTransform,
@@ -101,7 +109,10 @@ fun LibBasicTextField(                            vmText: VmText,
                     contentAlignment = contentAlignment
                 ) {
                     inner()
-                    if (vmText.text.isEmpty() && hint.isNotEmpty()) HintText(hint, textStyle.fontSize)
+                    
+                    if (vmText.text.isEmpty() && hint.isNotEmpty())
+                        HintText(hint, textStyle.fontSize)
+                    
                     decor()
                 }
             }
