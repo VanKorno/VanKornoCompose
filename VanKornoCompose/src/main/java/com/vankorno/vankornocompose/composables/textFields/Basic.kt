@@ -41,38 +41,37 @@ private fun HintText(                                                           
 }
 
 @Composable
-fun LibBasicTextField(
-    vmText: VmText,
-    modifier: Modifier = Modifier,
-    contentAlignment: Alignment = Alignment.CenterStart,
-    enabled: Boolean = true,
-    readOnly: Boolean = false,
-    lineQuantRange: IntRange = 1..Int.MAX_VALUE,
-    textStyle: TextStyle = TextStyle.Default,
-    hint: String = "",
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActionHandler? = null,
-    cursorBrush: Brush = SolidColor(Color.Black),
-    enableFocusHandling: Boolean = true,
-    normalizeText: (String) -> String = { it },
-    interactionSource: MutableInteractionSource? = null,
-    decorModif: Modifier = MOD_StandardTextField,
-    wrapSelectionContainer: Boolean = true,
-    onTextLayout: (TextLayoutResult) -> Unit = {},
-    decor: @Composable BoxScope.() -> Unit = {},
+fun LibBasicTextField(                            vmText: VmText,
+                                                modifier: Modifier = Modifier,
+                                        contentAlignment: Alignment = Alignment.CenterStart,
+                                                 enabled: Boolean = true,
+                                                readOnly: Boolean = false,
+                                          lineQuantRange: IntRange = 1..Int.MAX_VALUE,
+                                               textStyle: TextStyle = TextStyle.Default,
+                                                    hint: String = "",
+                                         keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+                                         keyboardActions: KeyboardActionHandler? = null,
+                                             cursorBrush: Brush = SolidColor(Color.Black),
+                                     enableFocusHandling: Boolean = true,
+                                           normalizeText: (String)->String = { it },
+                                       interactionSource: MutableInteractionSource? = null,
+                                              decorModif: Modifier = MOD_StandardTextField,
+                                  wrapSelectionContainer: Boolean = true,
+                                            onTextLayout: (TextLayoutResult)->Unit = {},
+                                                   decor: @Composable BoxScope.()->Unit = {},
 ) {
     val requester = remember { FocusRequester() }
-
+    
     LaunchedEffect(vmText) {
         launch { vmText.focusRequest.flow.collect { requester.requestFocus() } }
         launch { vmText.clearFocusRequest.flow.collect { requester.freeFocus() } }
     }
-
+    
     val lineLimits = if (lineQuantRange.first == 1 && lineQuantRange.last == 1)
         TextFieldLineLimits.SingleLine
     else
         TextFieldLineLimits.MultiLine(lineQuantRange.first, lineQuantRange.last)
-
+    
     val textFieldContent: @Composable () -> Unit = {
         BasicTextField(
             state = vmText.value,
@@ -89,7 +88,7 @@ fun LibBasicTextField(
             readOnly = readOnly,
             textStyle = textStyle,
             keyboardOptions = keyboardOptions,
-            onKeyboardAction = keyboardActions,
+            onKeyboardAction = keyboardActions ?: vmText.keyboardAction,
             lineLimits = lineLimits,
             onTextLayout = { getResult -> getResult()?.let { onTextLayout(it) } },
             interactionSource = interactionSource,
@@ -108,7 +107,9 @@ fun LibBasicTextField(
             }
         )
     }
-
-    if (wrapSelectionContainer) SelectionContainer { textFieldContent() }
-    else textFieldContent()
+    
+    if (wrapSelectionContainer)
+        SelectionContainer { textFieldContent() }
+    else
+        textFieldContent()
 }

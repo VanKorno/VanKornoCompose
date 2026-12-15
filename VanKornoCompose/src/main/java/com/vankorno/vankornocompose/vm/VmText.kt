@@ -1,6 +1,7 @@
 package com.vankorno.vankornocompose.vm
 
 import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.placeCursorAtEnd
@@ -38,7 +39,7 @@ open class VmText(                                             private val ssh: 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val mutex = Mutex()
     
-    var text: String
+    open var text: String
         get() = value.text.toString()
         set(new) {
             scope.launch {
@@ -80,6 +81,13 @@ open class VmText(                                             private val ssh: 
     
     val inputTransform: InputTransformation
         get() = InputTransformation {
+            // Apply additionalTextModifier (digits-only, tags, etc.)
+            val transformed = asCharSequence().toString().let(additionalTextModifier)
+            if (transformed != asCharSequence().toString()) {
+                replace(0, length, transformed)
+                placeCursorAtEnd()
+            }
+            
             // Replaceable single char
             maxLength?.let { size ->
                 if (size == 1 && length > 0) {
@@ -106,17 +114,12 @@ open class VmText(                                             private val ssh: 
                     placeCursorAtEnd()
                 }
             }
-    
-            // Apply additionalTextModifier (digits-only, etc.)
-            val transformed = asCharSequence().toString().let(additionalTextModifier)
-            if (transformed != asCharSequence().toString()) {
-                replace(0, length, transformed)
-                placeCursorAtEnd()
-            }
         }
     
     val outputTransform: OutputTransformation
         get() = OutputTransformation {  }
+    
+    open val keyboardAction: KeyboardActionHandler? = null
     
     protected open val additionalTextModifier: (String) -> String = { it }
     
