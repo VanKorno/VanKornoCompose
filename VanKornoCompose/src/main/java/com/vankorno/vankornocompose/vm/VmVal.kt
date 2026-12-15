@@ -62,9 +62,6 @@ fun VmValueHolder<String>.clear() { value = "" }
 fun VmValueHolder<Int>.inc() { value++ }
 fun VmValueHolder<Int>.dec() { value-- }
 
-fun <T> VmValueHolder<List<T>>.add(item: T) { value = value + item }
-fun <T> VmValueHolder<List<T>>.remove(item: T) { value = value - item }
-
 
 
 
