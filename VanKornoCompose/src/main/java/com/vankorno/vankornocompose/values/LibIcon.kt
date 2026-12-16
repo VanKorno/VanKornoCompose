@@ -51,7 +51,7 @@ object LibIcon {
     val Text = R.drawable.ic_text
     val Edit = R.drawable.ic_edit
     val Plus = R.drawable.ic_plus
-    
+    val Tag = R.drawable.ic_tag
     
     
     
