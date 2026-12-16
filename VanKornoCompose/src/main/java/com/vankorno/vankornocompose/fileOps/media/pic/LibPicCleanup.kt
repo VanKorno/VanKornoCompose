@@ -11,7 +11,7 @@ import com.vankorno.vankornodb.get.getColLongs
 import com.vankorno.vankornodb.get.getEntities
 import com.vankorno.vankornodb.get.getStrings
 import com.vankorno.vankornodb.get.hasRows
-import com.vankorno.vankornodb.get.id.getAllIDs
+import com.vankorno.vankornodb.get.id.getIDs
 import com.vankorno.vankornodb.get.id.getStrById
 import com.vankorno.vankornodb.get.id.hasId
 import com.vankorno.vankornodb.misc.suppressValGetterErrorLog
@@ -214,7 +214,7 @@ object LibPicCleanup {
         val millisTillDelete = daysTillDelete * MillisInDay
         val delLine = getCurrTime() - millisTillDelete
         
-        val ids = db.getAllIDs(TT_Pic)
+        val ids = db.getIDs(TT_Pic)
         
         val unusedIDs = buildList {
             for (id in ids) {
