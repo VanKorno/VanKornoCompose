@@ -6,13 +6,13 @@ junit = "4.13.2"
 androidxJunit = "1.3.0"
 espressoCore = "3.7.0"
 lifecycle = "2.11.1"
-activityCompose = "1.13.0"
+activityCompose = "1.13.1"
 composeBom = "2026.12.00"
 constraintlayoutCompose = "1.1.2"
 kotlinxCoroutines = "1.11.0"
 testManifest = "1.13.1"
 vankornoHelpers = "2.111"
-vankornoDB = "0.323"
+vankornoDB = "0.324"
 
 
 [libraries]
