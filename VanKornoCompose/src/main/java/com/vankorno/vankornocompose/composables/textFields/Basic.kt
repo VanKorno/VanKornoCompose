@@ -20,6 +20,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
@@ -62,10 +63,16 @@ fun LibBasicTextField(                            vmText: VmText,
                                                    decor: @Composable BoxScope.()->Unit = {},
 ) {
     val requester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     
     LaunchedEffect(vmText) {
         launch { vmText.focusRequest.flow.collect { requester.requestFocus() } }
-        launch { vmText.clearFocusRequest.flow.collect { requester.freeFocus() } }
+        launch {
+            vmText.clearFocusRequest.flow.collect {
+                requester.freeFocus()
+                if (vmText.hasFocus.value) focusManager.clearFocus()
+            }
+        }
     }
     
     val lineLimits = if (lineQuantRange.first == 1 && lineQuantRange.last == 1)
