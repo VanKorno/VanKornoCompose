@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +30,8 @@ import com.vankorno.vankornocompose.values.LibGlobals2.libVm
 import com.vankorno.vankornocompose.values.LibGlobals2.ops
 import com.vankorno.vankornocompose.values.LibIcon
 import com.vankorno.vankornocompose.values.MOD_MaxW
+import com.vankorno.vankornocompose.vm.VmText
+import com.vankorno.vankornocompose.vm.state
 
 @Composable
 fun BodyHome() {
@@ -133,16 +136,16 @@ fun TestPerforatedOptions(                                                     s
 
 @Composable
 private fun TestTextFields() {
-    OneTextField("Single line") {
+    OneTextField("Single line", vm.a.inputSingleLine) {
         WhiteTextField(vm.a.inputSingleLine)
     }
-    OneTextField("Multiline") {
+    OneTextField("Multiline", vm.a.input1) {
         WhiteMultilineField(vm.a.input1)
     }
-    OneTextField("Number") {
+    OneTextField("Number", vm.a.inputNum1) {
          WhiteNumField(vm.a.inputNum1)
     }
-    OneTextField("Single number") {
+    OneTextField("Single number", vm.a.inputSingleDigit) {
         WhiteNumField(vm.a.inputSingleDigit)
     }
 }
@@ -150,9 +153,14 @@ private fun TestTextFields() {
 
 @Composable
 private fun OneTextField(                                               title: String,
+                                                                       vmText: VmText,
                                                                       content: @Composable ()->Unit,
 ) {
-    Text(title, color = Color.White)
+    val hasFocus by vmText.hasFocus.state()
+    Text(
+        text = if (hasFocus) "$title (FOCUSED)" else title,
+        color = if (hasFocus) Color.Green else Color.White,
+    )
     content()
     Spa_______________cer()
 }

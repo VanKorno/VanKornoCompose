@@ -7,10 +7,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.vankorno.appforcomposelib._vm.vm
 import com.vankorno.vankornocompose.composables.barBot.BackBtn
 import com.vankorno.vankornocompose.composables.barBot.LibBotBar
+import com.vankorno.vankornocompose.composables.barBot.RoundBottomBtn
 import com.vankorno.vankornocompose.composables.barTop.LibTopBarShadow
 import com.vankorno.vankornocompose.composables.body.LibBody
+import com.vankorno.vankornocompose.values.LibIcon
 import com.vankorno.vankornocompose.values.LibLayoutModifiers
 
 @Composable
@@ -39,6 +42,11 @@ fun LayoutsHome(                                                       modifiers
 @Composable
 fun BottomHome() {
     BackBtn()
+    RoundBottomBtn(
+        icon = LibIcon.Text,
+        onClick = { vm.a.switchFocus() },
+        onLongClick = { vm.a.clearFocus() },
+    )
 }
 
 @Composable
