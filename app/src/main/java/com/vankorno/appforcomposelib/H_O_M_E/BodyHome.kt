@@ -139,6 +139,8 @@ private fun TestTextFields() {
     OneTextField("Single line", vm.a.inputSingleLine) {
         WhiteTextField(vm.a.inputSingleLine)
     }
+    vm.a.inputSingleLine.AutoRequestFocus()
+    
     OneTextField("Multiline", vm.a.input1) {
         WhiteMultilineField(vm.a.input1)
     }

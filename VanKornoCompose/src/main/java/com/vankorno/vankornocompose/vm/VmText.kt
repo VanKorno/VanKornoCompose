@@ -6,6 +6,7 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.placeCursorAtEnd
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.text.TextRange
@@ -15,10 +16,12 @@ import com.vankorno.vankornohelpers.normalizeNewlines
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 open class VmText(                                             private val ssh: SavedStateHandle,
                                                                private val key: String,
@@ -138,7 +141,8 @@ open class VmText(                                             private val ssh: 
         return if (sel.start == sel.end) "" else text.substring(sel.start, sel.end)
     }
     
-    fun insertAtCursor(insert: String) {
+    fun insertAtCursor(                                                         insert: String
+    ) {
         val sel = selection
         text = text.substring(0, sel.start) + insert + text.substring(sel.end)
         selection = TextRange(sel.start + insert.length)
@@ -198,5 +202,16 @@ open class VmText(                                             private val ssh: 
     @Composable
     fun selectionState(): State<TextRange> = snapshotFlow { value.selection }
         .collectAsStateWithLifecycle(initialValue = value.selection)
+    
+    @Composable
+    fun AutoRequestFocus(                                                  delayMillis: Long = 50
+    ) {
+        LaunchedEffect(this) {
+            if (delayMillis > 0L)
+                delay(delayMillis.milliseconds)
+            
+            requestFocus()
+        }
+    }
     
 }
