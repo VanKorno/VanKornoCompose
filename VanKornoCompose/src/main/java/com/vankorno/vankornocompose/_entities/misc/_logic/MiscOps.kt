@@ -21,11 +21,10 @@ import com.vankorno.vankornodb.set.setStr
 object MiscOps {
     
     fun getMiscEntity(name: String): MiscData = dbh.read(MiscData(), "getMiscEntity") { db -> getMiscEntity(db, name) }
+    
     fun getMiscEntity(                                                          db: SQLiteDatabase,
                                                                               name: String,
-    ): MiscData = db.getEntity(TT_Misc,
-        MiscData()
-    ) { Name equal name }
+    ): MiscData = db.getEntity(TT_Misc, MiscData()) { Name equal name }
     
     fun getMiscInt(name: String): Int = dbh.read(-1, "getMiscInt") { db -> getMiscInt(db, name) }
     fun getMiscInt(db: SQLiteDatabase, name: String): Int = db.getInt(TT_Misc.col{ Int1 }) { Name equal name }
