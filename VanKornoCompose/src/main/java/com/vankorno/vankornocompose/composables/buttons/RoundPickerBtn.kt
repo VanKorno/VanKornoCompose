@@ -32,14 +32,17 @@ fun RoundPickerBtnBase(                                                   text: 
 ) {
     var backgroundColor = Color.Transparent
     var borderCol = Color.Transparent
+    
     if (picked) {
         backgroundColor = Color(color)
         borderCol = Color(borderColor)
     }
-    val modifier = Modifier.size(btnSize).padding(horizontal = paddH)
     
     RoundBtn(
-        modifier = modifier,
+        modifier = Modifier
+            .size(btnSize)
+            .padding(horizontal = paddH)
+        ,
         backgroundColor = backgroundColor,
         borderColor = borderCol,
         borderWidth = SmallRoundBtnBorderW,
