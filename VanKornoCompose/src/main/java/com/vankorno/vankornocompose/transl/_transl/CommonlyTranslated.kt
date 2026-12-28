@@ -1,4 +1,4 @@
-package com.vankorno.vankornocompose.transl.translated
+package com.vankorno.vankornocompose.transl._transl
 
 import com.vankorno.vankornohelpers.values.LibLangConst.ENG
 import com.vankorno.vankornohelpers.values.LibLangConst.UKR
@@ -62,14 +62,12 @@ val TrUnknownError = lazy { mapOf(
     UKR to lazy { "Вибачте, щось пішло не так" },
 )}
 
-
-
-
-/*
-val TrUnknownError = lazy { mapOf(
-    ENG to lazy { "Sorry, something went wrong" },
-    UKR to lazy { "Вибачте, щось пішло не так" },
+val TrAND = lazy { mapOf(
+    ENG to lazy { "AND" },
+    UKR to lazy { "І" },
 )}
 
-
-*/
+val TrOR = lazy { mapOf(
+    ENG to lazy { "OR" },
+    UKR to lazy { "АБО" },
+)}

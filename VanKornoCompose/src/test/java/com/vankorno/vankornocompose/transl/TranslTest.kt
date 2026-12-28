@@ -1,6 +1,6 @@
 package com.vankorno.vankornocompose.transl
 
-import com.vankorno.vankornocompose.transl.translated.TrDelete
+import com.vankorno.vankornocompose.transl._transl.TrDelete
 import com.vankorno.vankornohelpers.values.LibLangConst.ENG
 import com.vankorno.vankornohelpers.values.LibLangConst.UKR
 import org.junit.Assert.assertEquals

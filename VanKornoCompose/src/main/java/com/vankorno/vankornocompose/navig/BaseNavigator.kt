@@ -22,7 +22,7 @@ abstract class BaseNavigator {
         val previousScreen = libVm.currScreen.value
         libVm.previousScreen.value = previousScreen
         // region LOG
-            dLog(TAG, "previousScr = $previousScreen)")
+            dLog(TAG, "previousScr = $previousScreen")
         // endregion
         
         // region LOG
