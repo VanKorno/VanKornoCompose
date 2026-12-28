@@ -12,7 +12,7 @@ import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff4
 import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff5
 import com.vankorno.vankornocompose.theme_main.LibColor
 import com.vankorno.vankornocompose.vm.VmVal
-import com.vankorno.vankornohelpers.LibUI
+import com.vankorno.vankornohelpers.setWindowBackgroundColor
 import com.vankorno.vankornohelpers.values.LibGlobals
 
 const val ScrMICRO = 0
@@ -50,16 +50,16 @@ class LibScreen {
         val scrType = VmVal<ScrType>(ScrType.PortraitSmall)
     }
     
-    fun scrConfig(                                              act: Activity,
-                                                              color: Int = LibColor.Background.argb,
+    fun scrConfig(                                             act: Activity,
+                                                             color: Int = LibColor.Background.argb,
     ) {
-        LibUI().setWindowBackgroundColor(act, color)
+        setWindowBackgroundColor(act, color)
         scrType.value = calculateScreenType(act.resources.configuration)
         LibGlobals.screenDensity = act.resources.displayMetrics.density
     }
     
     
-    fun calculateScreenType(                                          configuration: Configuration  // (resources.configuration)
+    fun calculateScreenType(                                          configuration: Configuration // (resources.configuration)
     ): ScrType {
         val width = configuration.screenWidthDp
         val height = configuration.screenHeightDp
@@ -86,7 +86,7 @@ class LibScreen {
         
         microUI = scrType == ScrType.LandscapeMicro  ||  scrType == ScrType.PortraitMicro
         
-        smallUI =   microUI 
+        smallUI =   microUI
                     || scrType == ScrType.LandscapeSmall
                     || scrType == ScrType.PortraitSmall
         
@@ -108,7 +108,7 @@ class LibScreen {
         else // Normal scr
             setScrDiffByAddend(2)
     }
-    private fun setScrDiffByAddend(                                               addend: Int
+    private fun setScrDiffByAddend(                                             addend: Int
     ) {
         scrDiff1 = addend
         scrDiff2 = addend * 2

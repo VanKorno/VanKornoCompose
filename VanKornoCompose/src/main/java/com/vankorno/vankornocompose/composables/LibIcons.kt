@@ -10,7 +10,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.vankorno.vankornocompose.theme_main.LibColor
 import com.vankorno.vankornocompose.values.LibIcon
-import com.vankorno.vankornohelpers.LibUI
+import com.vankorno.vankornohelpers.getCircleIcon
 
 private val MOD_CheckCircle = Modifier.size(37.dp).padding(6.dp)
 
@@ -22,7 +22,7 @@ fun LibCheckCircleIcon(                                    picked: Boolean,
 ) {
     Icon(
         modifier = modifier,
-        painter = painterResource(id = LibUI().getCircleIcon(picked)),
+        painter = painterResource(id = getCircleIcon(picked)),
         tint = color,
         contentDescription = null
     )
@@ -48,12 +48,3 @@ fun LibPinIcon(                                            pinned: Boolean,
         contentDescription = null
     )
 }
-
-
-
-
-
-
-
-
-

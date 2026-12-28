@@ -12,9 +12,9 @@ import com.vankorno.vankornocompose.values.internal.DummyEntityMeta
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.api.Dbh
 import com.vankorno.vankornodb.core.data.DbConstants.InMemoryDB
-import com.vankorno.vankornohelpers.LibMisc
 import com.vankorno.vankornohelpers.LibSoundPool
 import com.vankorno.vankornohelpers.dLog
+import com.vankorno.vankornohelpers.getDbName
 import com.vankorno.vankornohelpers.values.LibGlobals.debugBuild
 import com.vankorno.vankornohelpers.values.LibLambdas.minimizeApp
 import com.vankorno.vankornohelpers.values.LibLambdas.playSound
@@ -48,7 +48,7 @@ abstract class LibApp(                         val dbName: String = "database",
     
     private fun initializeDb() {
         val fullDbFileName = dbName + ".db"
-        val actualDbName = LibMisc().getDbName(fullDbFileName)
+        val actualDbName = getDbName(fullDbFileName)
         // region LOG
             dLog(TAG, "dbInit(): Actual db name = $actualDbName")
         // endregion

@@ -24,7 +24,8 @@ import com.vankorno.vankornocompose.sp1
 import com.vankorno.vankornocompose.theme_main.LibColor
 import com.vankorno.vankornocompose.values.MOD_MaxW
 import com.vankorno.vankornocompose.values.MOD_W50
-import com.vankorno.vankornohelpers.LibUI
+import com.vankorno.vankornohelpers.getCheckBoxIcon
+import com.vankorno.vankornohelpers.getCircleIcon
 
 private val PerforatedCorner = 10.dp
 private val PerforatedPaddV = 8.dp
@@ -108,7 +109,7 @@ fun PerforatedToggleOption(                                    isON: Boolean,
                 )
                 .size(32.dp4())
             ,
-            painter = painterResource(id = LibUI().getCheckBoxIcon(isON)),
+            painter = painterResource(id = getCheckBoxIcon(isON)),
             tint = LibColor.WhiteText.color,
             contentDescription = null
         )
@@ -293,7 +294,7 @@ private fun VariantBtn(                                                   chosen
         
         Icon(
             modifier = Modifier.padding(vertical = 2.dp, horizontal = 8.dp),
-            painter = painterResource(id = LibUI().getCircleIcon(isChosen)),
+            painter = painterResource(id = getCircleIcon(isChosen)),
             tint = color,
             contentDescription = null
         )
@@ -308,13 +309,3 @@ private fun VariantBtn(                                                   chosen
         )
     }
 }
-
-
-
-
-
-
-
-
-
-

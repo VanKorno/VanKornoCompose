@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.vankorno.vankornocompose.sp1
 import com.vankorno.vankornocompose.values.LibLambdas2.popupOFF
 import com.vankorno.vankornocompose.values.MOD_MaxW
-import com.vankorno.vankornohelpers.LibUI
+import com.vankorno.vankornohelpers.getCircleIcon
 
 @Composable
 fun LibMultPickerPopupRow(                                                      isPicked: Boolean,
@@ -38,7 +38,7 @@ fun LibMultPickerPopupRow(                                                      
     ) {
         Icon(
             modifier = Modifier.size(30.dp),
-            painter = painterResource(id = LibUI().getCircleIcon(isPicked)),
+            painter = painterResource(id = getCircleIcon(isPicked)),
             tint = Color.White,
             contentDescription = null,
         )

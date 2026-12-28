@@ -31,9 +31,9 @@ import com.vankorno.vankornocompose.values.LibLambdas2.popupON
 import com.vankorno.vankornocompose.vm.LibViewModel
 import com.vankorno.vankornodb.api.DbRuntime.dbh
 import com.vankorno.vankornodb.get.tableExists
-import com.vankorno.vankornohelpers.LibMisc
 import com.vankorno.vankornohelpers.clipboard.LibClipboard
 import com.vankorno.vankornohelpers.dLog
+import com.vankorno.vankornohelpers.makeToast
 import com.vankorno.vankornohelpers.values.LibColors.PlainBlack
 import com.vankorno.vankornohelpers.values.LibGlobals.actExists
 import com.vankorno.vankornohelpers.values.LibGlobals.actPaused
@@ -226,8 +226,8 @@ abstract class LibMainActivity(                val statusBarColor: Color = LibCo
             afterPopupOFF()
         }
         
-        longToast = { LibMisc().makeToast(this, it, Toast.LENGTH_LONG) }
-        shortToast = { LibMisc().makeToast(this, it, Toast.LENGTH_SHORT) }
+        longToast = { makeToast(this, it, Toast.LENGTH_LONG) }
+        shortToast = { makeToast(this, it, Toast.LENGTH_SHORT) }
         
         getClipboard = { LibClipboard.getClipboard(this) }
         setClipboard = { LibClipboard.setClipboard(this, it) }
