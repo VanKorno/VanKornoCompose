@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -43,17 +44,18 @@ fun RoundBtn(                                      modifier: Modifier = Modifier
 
     BoxWithConstraints(modifier = modifier) {
         val diameter = minOf(maxWidth, maxHeight)
+        
         Box(
             modifier = Modifier
                 .size(diameter)
+                .clip(CircleShape)
                 .background(backgroundColor, CircleShape)
                 .border(borderWidth, borderColor, CircleShape)
                 .combinedClickable(
                     enabled = enabled,
                     onClick = onClick,
                     onLongClick = onLongClick,
-                    interactionSource = interactionSource,
-                    indication = null
+                    interactionSource = interactionSource
                 )
                 .applyIf(testTag.isNotBlank()) {
                     testTag(testTag)
