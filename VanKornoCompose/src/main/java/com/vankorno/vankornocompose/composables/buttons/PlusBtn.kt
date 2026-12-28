@@ -33,7 +33,7 @@ fun RoundPlusBtn(                                                             co
             .size(size)
             .padding(2.dp),
         backgroundColor = color,
-        borderColor = borderColor ?: Color.Transparent,
+        borderColor = borderColor,
         borderWidth = if (borderColor != null) RoundBtnBorderW else 0.dp,
         onLongClick = onLongClick,
         onClick = onClick

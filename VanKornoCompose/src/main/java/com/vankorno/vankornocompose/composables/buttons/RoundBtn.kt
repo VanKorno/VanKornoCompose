@@ -30,18 +30,18 @@ import com.vankorno.vankornocompose.theme_main.LibColor
 import com.vankorno.vankornohelpers.values.LibColors.BlackT30
 
 @Composable
-fun RoundBtn(                                      modifier: Modifier = Modifier,
-                                            backgroundColor: Color = Color.Black,
-                                                borderColor: Color = LibColor.BlackSurfBorder.color,
-                                                borderWidth: Dp = RoundBtnBorderW,
-                                                    enabled: Boolean = true,
-                                                    testTag: String = "",
-                                                onLongClick: ()->Unit = {},
-                                                    onClick: ()->Unit,
-                                                    content: @Composable BoxScope.()->Unit,
+fun RoundBtn(                                     modifier: Modifier = Modifier,
+                                           backgroundColor: Color = Color.Black,
+                                               borderColor: Color? = LibColor.BlackSurfBorder.color,
+                                               borderWidth: Dp = RoundBtnBorderW,
+                                                   enabled: Boolean = true,
+                                                   testTag: String = "",
+                                               onLongClick: ()->Unit = {},
+                                                   onClick: ()->Unit,
+                                                   content: @Composable BoxScope.()->Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-
+    
     BoxWithConstraints(modifier = modifier) {
         val diameter = minOf(maxWidth, maxHeight)
         
@@ -50,7 +50,9 @@ fun RoundBtn(                                      modifier: Modifier = Modifier
                 .size(diameter)
                 .clip(CircleShape)
                 .background(backgroundColor, CircleShape)
-                .border(borderWidth, borderColor, CircleShape)
+                .applyIf(borderColor != null && borderWidth > 0.dp) {
+                    border(borderWidth, borderColor!!, CircleShape)
+                }
                 .combinedClickable(
                     enabled = enabled,
                     onClick = onClick,
