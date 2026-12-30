@@ -12,7 +12,7 @@ constraintlayoutCompose = "1.1.2"
 kotlinxCoroutines = "1.11.0"
 testManifest = "1.13.1"
 vankornoHelpers = "2.113"
-vankornoDB = "0.324"
+vankornoDB = "0.325"
 
 
 [libraries]
