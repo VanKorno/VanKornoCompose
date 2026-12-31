@@ -23,7 +23,7 @@ fun LibText(                                                 text: String,
                                                              bold: Boolean = false,
                                                            italic: Boolean = false,
                                                          maxLines: Int = Int.MAX_VALUE,
-                                                        textAlign: TextAlign? = null,
+                                                        textAlign: TextAlign = TextAlign.Start,
                                                         minShadow: Float = 0f,
 ) {
     Text(
@@ -48,7 +48,7 @@ fun LibText(                                                 text: AnnotatedStri
                                                              bold: Boolean = false,
                                                            italic: Boolean = false,
                                                          maxLines: Int = Int.MAX_VALUE,
-                                                        textAlign: TextAlign? = null,
+                                                        textAlign: TextAlign = TextAlign.Start,
                                                         minShadow: Float = 0f,
 ) {
     Text(
