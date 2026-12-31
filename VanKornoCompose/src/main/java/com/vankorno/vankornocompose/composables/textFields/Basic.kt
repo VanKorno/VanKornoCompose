@@ -8,7 +8,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -25,6 +24,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import com.vankorno.vankornocompose.actions.applyIf
+import com.vankorno.vankornocompose.composables.text.LibText
 import com.vankorno.vankornocompose.values.MOD_StandardTextField
 import com.vankorno.vankornocompose.vm.VmText
 import com.vankorno.vankornohelpers.values.LibColors.BlackT30
@@ -35,9 +35,9 @@ import kotlinx.coroutines.launch
 private fun HintText(                                                               text: String,
                                                                                 fontSize: TextUnit,
 ) {
-    Text(
+    LibText(
         text = text,
-        fontSize = fontSize,
+        size = fontSize,
         color = Color(BlackT30)
     )
 }

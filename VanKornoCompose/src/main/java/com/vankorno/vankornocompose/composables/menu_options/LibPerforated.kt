@@ -6,7 +6,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -17,6 +16,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.vankorno.vankornocompose.LibScreen.Companion.microUI
+import com.vankorno.vankornocompose.composables.text.LibText
 import com.vankorno.vankornocompose.dp1
 import com.vankorno.vankornocompose.dp2
 import com.vankorno.vankornocompose.dp4
@@ -114,16 +114,15 @@ fun PerforatedToggleOption(                                    isON: Boolean,
             contentDescription = null
         )
         
-        Text(
+        LibText(
             modifier = Modifier.padding(
                 vertical = 5.dp2(),
                 horizontal = 4.dp1()
             ),
             text = text,
-            fontSize = 18.sp1(),
+            size = 18.sp1(),
             textAlign = TextAlign.Start,
             maxLines = 6,
-            color = LibColor.WhiteText.color
         )
     }
 }
@@ -171,13 +170,12 @@ fun PerforatedTextOption(                              isStandalone: Boolean,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
-        Text(
+        LibText(
             modifier = Modifier.padding(8.dp),
             text = text,
-            fontSize = 18.sp1(),
+            size = 18.sp1(),
             textAlign = TextAlign.Center,
             maxLines = 12,
-            color = LibColor.WhiteText.color,
         )
     }
 }
@@ -299,10 +297,10 @@ private fun VariantBtn(                                                   chosen
             contentDescription = null
         )
         
-        Text(
+        LibText(
             modifier = MOD_MaxW.padding(horizontal = 4.dp),
             text = text,
-            fontSize = 16.sp1(),
+            size = 16.sp1(),
             textAlign = TextAlign.Start,
             maxLines = 2,
             color = color

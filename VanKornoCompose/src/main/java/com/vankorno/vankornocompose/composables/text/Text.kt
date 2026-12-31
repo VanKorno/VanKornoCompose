@@ -13,17 +13,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import com.vankorno.vankornocompose.LibScreen.Companion.smallUI
+import com.vankorno.vankornocompose.theme_main.LibColor
 
 @Composable
-fun LibText(                                                  text: String,
-                                                          modifier: Modifier = Modifier,
-                                                              size: TextUnit = TextUnit.Unspecified,
-                                                             color: Color = Color.White,
-                                                              bold: Boolean = false,
-                                                            italic: Boolean = false,
-                                                          maxLines: Int = Int.MAX_VALUE,
-                                                         textAlign: TextAlign? = null,
-                                                         minShadow: Float = 0f,
+fun LibText(                                                 text: String,
+                                                         modifier: Modifier = Modifier,
+                                                             size: TextUnit = TextUnit.Unspecified,
+                                                            color: Color = LibColor.WhiteText.color,
+                                                             bold: Boolean = false,
+                                                           italic: Boolean = false,
+                                                         maxLines: Int = Int.MAX_VALUE,
+                                                        textAlign: TextAlign? = null,
+                                                        minShadow: Float = 0f,
 ) {
     Text(
         text = text,
@@ -40,15 +41,15 @@ fun LibText(                                                  text: String,
 
 
 @Composable
-fun LibText(                                                  text: AnnotatedString,
-                                                          modifier: Modifier = Modifier,
-                                                              size: TextUnit = TextUnit.Unspecified,
-                                                             color: Color = Color.White,
-                                                              bold: Boolean = false,
-                                                            italic: Boolean = false,
-                                                          maxLines: Int = Int.MAX_VALUE,
-                                                         textAlign: TextAlign? = null,
-                                                         minShadow: Float = 0f,
+fun LibText(                                                 text: AnnotatedString,
+                                                         modifier: Modifier = Modifier,
+                                                             size: TextUnit = TextUnit.Unspecified,
+                                                            color: Color = LibColor.WhiteText.color,
+                                                             bold: Boolean = false,
+                                                           italic: Boolean = false,
+                                                         maxLines: Int = Int.MAX_VALUE,
+                                                        textAlign: TextAlign? = null,
+                                                        minShadow: Float = 0f,
 ) {
     Text(
         text = text,

@@ -2,16 +2,15 @@ package com.vankorno.vankornocompose.composables.buttons
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.vankorno.vankornocompose.composables.barBot.SmallRoundBtnBorderW
+import com.vankorno.vankornocompose.composables.text.LibText
 import com.vankorno.vankornocompose.dp2
 import com.vankorno.vankornocompose.dp4
 import com.vankorno.vankornocompose.sp1
@@ -50,11 +49,11 @@ fun RoundPickerBtnBase(                                                   text: 
         onLongClick = onLongClick,
         onClick = onClick
     ) {
-        Text(
+        LibText(
             text = text,
             color = Color.White,
-            fontSize = fontSize,
-            fontWeight = FontWeight.Bold,
+            size = fontSize,
+            bold = true,
             maxLines = 1,
             textAlign = TextAlign.Center
         )

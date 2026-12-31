@@ -6,15 +6,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.vankorno.vankornocompose.composables.text.LibText
 import com.vankorno.vankornocompose.sp1
 import com.vankorno.vankornocompose.values.LibLambdas2.popupOFF
 import com.vankorno.vankornocompose.values.MOD_MaxW
@@ -42,12 +41,11 @@ fun LibMultPickerPopupRow(                                                      
             tint = Color.White,
             contentDescription = null,
         )
-        Text(
-            modifier = Modifier.padding(start=16.dp),
+        LibText(
             text = text,
-            color = Color.White,
-            fontSize = 22.sp1(),
-            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start=16.dp),
+            size = 22.sp1(),
+            bold = true,
             textAlign = TextAlign.Start,
         )
     }
