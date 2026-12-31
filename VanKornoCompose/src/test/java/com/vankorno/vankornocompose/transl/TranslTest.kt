@@ -10,13 +10,15 @@ class TranslTest {
     
     @Test
     fun `getTransl returns correct translation`() {
-        assertEquals("Delete", translate(TrDelete, ENG))
-        assertEquals("Видалити", translate(TrDelete, UKR))
+        assertEquals("Delete", TrDelete.translateInFlow(ENG))
+        assertEquals("Видалити", TrDelete.translateInFlow(UKR))
     }
+    
     @Test
     fun `getTransl defaults to ENG`() {
-        assertEquals("Delete", translate(TrDelete, ""))
-        assertEquals("Delete", translate(TrDelete, "ru"))
-        assertEquals("Delete", translate(TrDelete, "yo"))
+        assertEquals("Delete", TrDelete.translateInFlow(""))
+        assertEquals("Delete", TrDelete.translateInFlow("ru"))
+        assertEquals("Delete", TrDelete.translateInFlow("yo"))
     }
+    
 }

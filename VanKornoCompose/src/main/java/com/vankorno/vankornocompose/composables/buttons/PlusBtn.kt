@@ -31,7 +31,8 @@ fun RoundPlusBtn(                                                             co
     RoundBtn(
         modifier = Modifier
             .size(size)
-            .padding(2.dp),
+            .padding(2.dp)
+        ,
         backgroundColor = color,
         borderColor = borderColor,
         borderWidth = if (borderColor != null) RoundBtnBorderW else 0.dp,
@@ -41,7 +42,8 @@ fun RoundPlusBtn(                                                             co
         Icon(
             modifier = Modifier
                 .matchParentSize()
-                .padding(2.dp),
+                .padding(2.dp)
+            ,
             painter = painterResource(id = LibIcon.Plus),
             tint = Color.White,
             contentDescription = null
