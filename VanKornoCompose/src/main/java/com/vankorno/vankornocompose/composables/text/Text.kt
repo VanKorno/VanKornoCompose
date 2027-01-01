@@ -80,7 +80,7 @@ private fun getShadowStyle(                                                    m
         shadow = Shadow(
             color = Color.Black,
             offset = Offset(shadowOffset, shadowOffset),
-            blurRadius = (minShadow * 1.5f).coerceIn(4f, 10f)
+            blurRadius = minShadow.coerceIn(5f, 10f)
         )
     )
 }
