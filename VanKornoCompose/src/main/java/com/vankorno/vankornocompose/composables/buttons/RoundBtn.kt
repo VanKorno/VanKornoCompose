@@ -26,19 +26,18 @@ import com.vankorno.vankornocompose.actions.tweakTransparency
 import com.vankorno.vankornocompose.composables.barBot.MOD_SmallRoundBtnMedium
 import com.vankorno.vankornocompose.composables.barBot.RoundBtnBorderW
 import com.vankorno.vankornocompose.composables.barBot.SmallRoundBtnBorderW
-import com.vankorno.vankornocompose.theme_main.LibColor
-import com.vankorno.vankornohelpers.values.LibColors.BlackT30
+import com.vankorno.vankornocompose.theme_main.CColor
 
 @Composable
-fun RoundBtn(                                     modifier: Modifier = Modifier,
-                                           backgroundColor: Color = Color.Black,
-                                               borderColor: Color? = LibColor.BlackSurfBorder.color,
-                                               borderWidth: Dp = RoundBtnBorderW,
-                                                   enabled: Boolean = true,
-                                                   testTag: String = "",
-                                               onLongClick: ()->Unit = {},
-                                                   onClick: ()->Unit,
-                                                   content: @Composable BoxScope.()->Unit,
+fun RoundBtn(                                             modifier: Modifier = Modifier,
+                                                   backgroundColor: Color = Color.Black,
+                                                       borderColor: Color? = CColor.BlackSurfBorder,
+                                                       borderWidth: Dp = RoundBtnBorderW,
+                                                           enabled: Boolean = true,
+                                                           testTag: String = "",
+                                                       onLongClick: ()->Unit = {},
+                                                           onClick: ()->Unit,
+                                                           content: @Composable BoxScope.()->Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     
@@ -76,12 +75,12 @@ fun RoundBtnSmall(                                                     enabled: 
                                                                        onClick: ()->Unit,
 ) {
     var backgroundColor = Color.Black
-    var borderColor = LibColor.BlackSurfBorder.color
+    var borderColor = CColor.BlackSurfBorder
     var iconColor = icColor
     
     if (!enabled) {
-        backgroundColor = Color(BlackT30)
-        borderColor = LibColor.BlackSurfBorderDisabled.color
+        backgroundColor = CColor.BlackT30
+        borderColor = CColor.BlackSurfBorderDisabled
         iconColor = icColor.tweakTransparency(0.1f)
     }
     

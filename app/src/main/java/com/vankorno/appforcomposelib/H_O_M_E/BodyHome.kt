@@ -25,7 +25,7 @@ import com.vankorno.vankornocompose.composables.textFields.WhiteMultilineField
 import com.vankorno.vankornocompose.composables.textFields.WhiteNumField
 import com.vankorno.vankornocompose.composables.textFields.WhiteTextField
 import com.vankorno.vankornocompose.navig.PopupContextInfo
-import com.vankorno.vankornocompose.theme_main.LibAccentColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.LibGlobals2.libVm
 import com.vankorno.vankornocompose.values.LibGlobals2.ops
 import com.vankorno.vankornocompose.values.LibIcon
@@ -107,7 +107,7 @@ fun TestPerforatedOptions(                                                     s
         chosenIdx = idx.intValue,
         isSingleColumn = false,
         text = "Test",
-        color = LibAccentColor.Green.color,
+        color = CColor.Green,
         variantTexts = arrayOf("one\n kllkjlkj", "two", "three"),
         
         onClick = { flip.async() },
@@ -120,12 +120,12 @@ fun TestPerforatedOptions(                                                     s
     PerforatedTextOption(
         isStandalone = true,
         text = "Test",
-        color = LibAccentColor.Violet.color,
+        color = CColor.Violet,
     )
     PerforatedTextOption(
         isStandalone = true,
         text = "Test\nTest",
-        color = LibAccentColor.Yellow.color,
+        color = CColor.Orange,
     )
     PerforatedTextOption(
         isStandalone = true,

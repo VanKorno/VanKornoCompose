@@ -10,9 +10,9 @@ import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff2
 import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff3
 import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff4
 import com.vankorno.vankornocompose.LibScreen.Companion.scrDiff5
-import com.vankorno.vankornocompose.theme_main.LibColor
 import com.vankorno.vankornocompose.vm.VmVal
 import com.vankorno.vankornohelpers.setWindowBackgroundColor
+import com.vankorno.vankornohelpers.values.IColor
 import com.vankorno.vankornohelpers.values.LibGlobals
 
 const val ScrMICRO = 0
@@ -50,8 +50,8 @@ class LibScreen {
         val scrType = VmVal<ScrType>(ScrType.PortraitSmall)
     }
     
-    fun scrConfig(                                             act: Activity,
-                                                             color: Int = LibColor.Background.argb,
+    fun scrConfig(                                                    act: Activity,
+                                                                    color: Int = IColor.Background,
     ) {
         setWindowBackgroundColor(act, color)
         scrType.value = calculateScreenType(act.resources.configuration)

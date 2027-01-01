@@ -15,19 +15,18 @@ import com.vankorno.vankornocompose.dp2
 import com.vankorno.vankornocompose.dp4
 import com.vankorno.vankornocompose.sp1
 import com.vankorno.vankornocompose.sp2
-import com.vankorno.vankornohelpers.values.LibColors.GreyText
-import com.vankorno.vankornohelpers.values.LibColors.PlainBlack
+import com.vankorno.vankornohelpers.values.IColor
 
 @Composable
-fun RoundPickerBtnBase(                                                   text: String,
-                                                                        picked: Boolean,
-                                                                         color: Int = PlainBlack,
-                                                                   borderColor: Int = GreyText,
-                                                                       btnSize: Dp = 42.dp2(),
-                                                                      fontSize: TextUnit = 18.sp1(),
-                                                                         paddH: Dp = 1.dp2(),
-                                                                   onLongClick: ()->Unit = {},
-                                                                       onClick: ()->Unit,
+fun RoundPickerBtnBase(                                                 text: String,
+                                                                      picked: Boolean,
+                                                                       color: Int = IColor.Black,
+                                                                 borderColor: Int = IColor.GreyText,
+                                                                     btnSize: Dp = 42.dp2(),
+                                                                    fontSize: TextUnit = 18.sp1(),
+                                                                       paddH: Dp = 1.dp2(),
+                                                                 onLongClick: ()->Unit = {},
+                                                                     onClick: ()->Unit,
 ) {
     var backgroundColor = Color.Transparent
     var borderCol = Color.Transparent
@@ -47,7 +46,7 @@ fun RoundPickerBtnBase(                                                   text: 
         borderWidth = SmallRoundBtnBorderW,
         enabled = true,
         onLongClick = onLongClick,
-        onClick = onClick
+        onClick = onClick,
     ) {
         LibText(
             text = text,
@@ -55,20 +54,20 @@ fun RoundPickerBtnBase(                                                   text: 
             size = fontSize,
             bold = true,
             maxLines = 1,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
 }
 
 
 @Composable
-fun RoundPickerBtn(                                                          text: String,
-                                                                           picked: Boolean,
-                                                                            color: Int = PlainBlack,
-                                                                      borderColor: Int = GreyText,
-                                                                            paddH: Dp = 1.dp2(),
-                                                                      onLongClick: ()->Unit = {},
-                                                                          onClick: ()->Unit,
+fun RoundPickerBtn(                                                     text: String,
+                                                                      picked: Boolean,
+                                                                       color: Int = IColor.Black,
+                                                                 borderColor: Int = IColor.GreyText,
+                                                                       paddH: Dp = 1.dp2(),
+                                                                 onLongClick: ()->Unit = {},
+                                                                     onClick: ()->Unit,
 ) = RoundPickerBtnBase(
     text = text,
     picked = picked,
@@ -78,18 +77,18 @@ fun RoundPickerBtn(                                                          tex
     fontSize = 20.sp2(),
     paddH = paddH,
     onLongClick = onLongClick,
-    onClick = onClick
+    onClick = onClick,
 )
 
 
 @Composable
-fun RoundPickerBtnSmall(                                                     text: String,
-                                                                           picked: Boolean,
-                                                                            color: Int = PlainBlack,
-                                                                      borderColor: Int = GreyText,
-                                                                            paddH: Dp = 1.dp,
-                                                                      onLongClick: ()->Unit = {},
-                                                                          onClick: ()->Unit,
+fun RoundPickerBtnSmall(                                                text: String,
+                                                                      picked: Boolean,
+                                                                       color: Int = IColor.Black,
+                                                                 borderColor: Int = IColor.GreyText,
+                                                                       paddH: Dp = 1.dp,
+                                                                 onLongClick: ()->Unit = {},
+                                                                     onClick: ()->Unit,
 ) = RoundPickerBtnBase(
     text = text,
     picked = picked,
@@ -99,5 +98,5 @@ fun RoundPickerBtnSmall(                                                     tex
     fontSize = 16.sp1(),
     paddH = paddH,
     onLongClick = onLongClick,
-    onClick = onClick
+    onClick = onClick,
 )

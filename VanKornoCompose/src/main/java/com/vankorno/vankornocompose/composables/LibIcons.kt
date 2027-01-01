@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.vankorno.vankornocompose.theme_main.LibColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.LibIcon
 import com.vankorno.vankornohelpers.getCircleIcon
 
@@ -16,9 +16,9 @@ private val MOD_CheckCircle = Modifier.size(37.dp).padding(6.dp)
 
 
 @Composable
-fun LibCheckCircleIcon(                                    picked: Boolean,
-                                                         modifier: Modifier = MOD_CheckCircle,
-                                                            color: Color = LibColor.WhiteText.color,
+fun LibCheckCircleIcon(                                          picked: Boolean,
+                                                               modifier: Modifier = MOD_CheckCircle,
+                                                                  color: Color = CColor.WhiteText,
 ) {
     Icon(
         modifier = modifier,
@@ -31,10 +31,10 @@ fun LibCheckCircleIcon(                                    picked: Boolean,
 
 
 @Composable
-fun LibPinIcon(                                            pinned: Boolean,
-                                                         modifier: Modifier = MOD_CheckCircle,
-                                                      colorPinned: Color = Color.Green,
-                                                   colorNotPinned: Color = LibColor.WhiteText.color,
+fun LibPinIcon(                                                  pinned: Boolean,
+                                                               modifier: Modifier = MOD_CheckCircle,
+                                                            colorPinned: Color = Color.Green,
+                                                         colorNotPinned: Color = CColor.WhiteText,
 ) {
     Icon(
         modifier = modifier,

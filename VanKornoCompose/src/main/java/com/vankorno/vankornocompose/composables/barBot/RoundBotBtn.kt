@@ -21,10 +21,9 @@ import com.vankorno.vankornocompose.composables.buttons.RoundBtnSmall
 import com.vankorno.vankornocompose.dp1
 import com.vankorno.vankornocompose.effects.rememberClipboardText
 import com.vankorno.vankornocompose.navig.Navig
-import com.vankorno.vankornocompose.theme_main.LibColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.LibIcon
 import com.vankorno.vankornocompose.values.LocalScrType
-import com.vankorno.vankornohelpers.values.LibColors.BlackT30
 import com.vankorno.vankornohelpers.values.LibLambdas.getClipboard
 
 val RoundBtnBorderW = 3.dp
@@ -39,21 +38,21 @@ val MOD_RoundBotBtnLARGE = Modifier.size(90.dp).padding(2.dp)
 
 
 @Composable
-fun RoundBottomBtn(                                                       icon: Int,
-                                                                       icColor: Color = Color.White,
-                                                                       enabled: Boolean = true,
-                                                                         isBig: Boolean = false,
-                                                                       testTag: String = "",
-                                                                   onLongClick: ()->Unit = {},
-                                                                       onClick: ()->Unit,
+fun RoundBottomBtn(                                                  icon: Int,
+                                                                  icColor: Color = CColor.WhiteText,
+                                                                  enabled: Boolean = true,
+                                                                    isBig: Boolean = false,
+                                                                  testTag: String = "",
+                                                              onLongClick: ()->Unit = {},
+                                                                  onClick: ()->Unit,
 ) {
     var backgroundColor = Color.Black
-    var borderColor = LibColor.BlackSurfBorder.color
+    var borderColor = CColor.BlackSurfBorder
     var iconColor = icColor
     
     if (!enabled) {
-        backgroundColor = Color(BlackT30)
-        borderColor = LibColor.BlackSurfBorderDisabled.color
+        backgroundColor = CColor.BlackT30
+        borderColor = CColor.BlackSurfBorderDisabled
         iconColor = icColor.tweakTransparency(0.1f)
     }
     

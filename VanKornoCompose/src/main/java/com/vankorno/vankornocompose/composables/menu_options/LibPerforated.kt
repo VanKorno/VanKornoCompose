@@ -21,7 +21,7 @@ import com.vankorno.vankornocompose.dp1
 import com.vankorno.vankornocompose.dp2
 import com.vankorno.vankornocompose.dp4
 import com.vankorno.vankornocompose.sp1
-import com.vankorno.vankornocompose.theme_main.LibColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.MOD_MaxW
 import com.vankorno.vankornocompose.values.MOD_W50
 import com.vankorno.vankornohelpers.getCheckBoxIcon
@@ -36,16 +36,16 @@ private val MOD_Perforated =  Modifier
 
 
 @Composable
-fun PerforatedToggledVariantPicker(                         isON: Boolean,
-                                                       chosenIdx: Int,
-                                                  isSingleColumn: Boolean,
-                                                            text: String,
-                                                    variantTexts: Array<String>,
-                                                           color: Color = LibColor.Surface.color,
-                                                      separColor: Color = LibColor.Background.color,
-                                                    variantClick: (Int)->Unit,
-                                                     onLongClick: ()->Unit = {},
-                                                         onClick: ()->Unit,
+fun PerforatedToggledVariantPicker(                                 isON: Boolean,
+                                                               chosenIdx: Int,
+                                                          isSingleColumn: Boolean,
+                                                                    text: String,
+                                                            variantTexts: Array<String>,
+                                                                   color: Color = CColor.Surface,
+                                                              separColor: Color = CColor.Background,
+                                                            variantClick: (Int)->Unit,
+                                                             onLongClick: ()->Unit = {},
+                                                                 onClick: ()->Unit,
 ) {
     PerforatedToggleOption(isON, false, text, color, onLongClick, onClick)
     
@@ -56,12 +56,12 @@ fun PerforatedToggledVariantPicker(                         isON: Boolean,
 
 
 @Composable
-fun PerforatedToggleOption(                                    isON: Boolean,
-                                                       isStandalone: Boolean,
-                                                               text: String,
-                                                              color: Color = LibColor.Surface.color,
-                                                        onLongClick: ()->Unit = {},
-                                                            onClick: ()->Unit,
+fun PerforatedToggleOption(                                            isON: Boolean,
+                                                               isStandalone: Boolean,
+                                                                       text: String,
+                                                                      color: Color = CColor.Surface,
+                                                                onLongClick: ()->Unit = {},
+                                                                    onClick: ()->Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     
@@ -110,7 +110,7 @@ fun PerforatedToggleOption(                                    isON: Boolean,
                 .size(32.dp4())
             ,
             painter = painterResource(id = getCheckBoxIcon(isON)),
-            tint = LibColor.WhiteText.color,
+            tint = CColor.WhiteText,
             contentDescription = null
         )
         
@@ -129,11 +129,11 @@ fun PerforatedToggleOption(                                    isON: Boolean,
 
 
 @Composable
-fun PerforatedTextOption(                              isStandalone: Boolean,
-                                                               text: String,
-                                                              color: Color = LibColor.Surface.color,
-                                                        onLongClick: ()->Unit = {},
-                                                            onClick: ()->Unit = {},
+fun PerforatedTextOption(                                      isStandalone: Boolean,
+                                                                       text: String,
+                                                                      color: Color = CColor.Surface,
+                                                                onLongClick: ()->Unit = {},
+                                                                    onClick: ()->Unit = {},
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     
@@ -185,13 +185,13 @@ fun PerforatedTextOption(                              isStandalone: Boolean,
 // When it has two columns, it's better to logically organize elements horizontally. Even idx - first col, odd - second
 
 @Composable
-fun PerforatedVariantPicker(                           chosenIdx: Int,
-                                                  isSingleColumn: Boolean,
-                                                    variantTexts: Array<String>,
-                                                           color: Color = LibColor.Surface.color,
-                                                      separColor: Color = LibColor.Background.color,
-                                                     onLongClick: ()->Unit = {},
-                                                         onClick: (Int)->Unit,
+fun PerforatedVariantPicker(                                   chosenIdx: Int,
+                                                          isSingleColumn: Boolean,
+                                                            variantTexts: Array<String>,
+                                                                   color: Color = CColor.Surface,
+                                                              separColor: Color = CColor.Background,
+                                                             onLongClick: ()->Unit = {},
+                                                                 onClick: (Int)->Unit,
 ) {
     Column (
         MOD_Perforated
@@ -288,7 +288,7 @@ private fun VariantBtn(                                                   chosen
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val color = LibColor.WhiteText.color
+        val color = CColor.WhiteText
         
         Icon(
             modifier = Modifier.padding(vertical = 2.dp, horizontal = 8.dp),

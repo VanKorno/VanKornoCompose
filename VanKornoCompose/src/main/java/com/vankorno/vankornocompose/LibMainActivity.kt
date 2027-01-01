@@ -21,7 +21,7 @@ import com.vankorno.vankornocompose.launcher.LibAppLauncher.beforeFirstLaunch
 import com.vankorno.vankornocompose.launcher.LibAppLauncher.beforeNotFirstLaunch
 import com.vankorno.vankornocompose.navig.Navig
 import com.vankorno.vankornocompose.navig.PopupOFF
-import com.vankorno.vankornocompose.theme_main.LibColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.theme_main.LibMainScaffold
 import com.vankorno.vankornocompose.values.LibGlobals2.libVm
 import com.vankorno.vankornocompose.values.LibGlobals2.ops
@@ -34,7 +34,7 @@ import com.vankorno.vankornodb.get.tableExists
 import com.vankorno.vankornohelpers.clipboard.LibClipboard
 import com.vankorno.vankornohelpers.dLog
 import com.vankorno.vankornohelpers.makeToast
-import com.vankorno.vankornohelpers.values.LibColors.PlainBlack
+import com.vankorno.vankornohelpers.values.IColor
 import com.vankorno.vankornohelpers.values.LibGlobals.actExists
 import com.vankorno.vankornohelpers.values.LibGlobals.actPaused
 import com.vankorno.vankornohelpers.values.LibGlobals.actRunning
@@ -49,15 +49,15 @@ import com.vankorno.vankornohelpers.values.LibLambdas.shortToast
 
 private const val TAG = "MAIN Act."
 
-abstract class LibMainActivity(                val statusBarColor: Color = LibColor.BlackSurf.color,
-                                                val underAppColor: Int = PlainBlack,
-                                                   val typography: Typography = Typography(),
-                                            val usesMinuteUpdater: Boolean = true,
+abstract class LibMainActivity(                       val statusBarColor: Color = CColor.Black,
+                                                       val underAppColor: Int = IColor.Black,
+                                                          val typography: Typography = Typography(),
+                                                   val usesMinuteUpdater: Boolean = true,
 ) : ComponentActivity() {
     
     private lateinit var minUpdateReceiver: BroadcastReceiver
     
-    override fun onCreate(                                            savedInstanceState: Bundle?
+    override fun onCreate(                                          savedInstanceState: Bundle?
     ) {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -89,19 +89,25 @@ abstract class LibMainActivity(                val statusBarColor: Color = LibCo
         afterCompose()
     }
     
-    /** Full override. */
+    /** Full override.
+    */
     @Composable
     protected abstract fun AppUI()
     
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeStartup() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun startupFirstLaunch() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun startupNotFirstLaunch() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun startupLaunch() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun startupConfigChange() {}
     
     /** By default runs this:
@@ -114,7 +120,7 @@ abstract class LibMainActivity(                val statusBarColor: Color = LibCo
     }
     
     
-    private fun startup(                                              savedInstanceState: Bundle?
+    private fun startup(                                            savedInstanceState: Bundle?
     ) {
         when {
             savedInstanceState == null -> {
@@ -157,39 +163,56 @@ abstract class LibMainActivity(                val statusBarColor: Color = LibCo
         configChangeJustHappened = false // Just in case
         appStarted = true
     }
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterStartup() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterCompose() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforePausing() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterPausing() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeStart() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterStart() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeStop() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterStop() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeDestroy() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterDestroy() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun onResumeAfterPause() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeResuming() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterResuming() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforePopupOFF() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun afterPopupOFF() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeMinimizingApp() {}
-    /** Full override. */
+    /** Full override.
+    */
     protected open fun beforeForceExit() {}
     
     /** Full override.
@@ -317,7 +340,9 @@ abstract class LibMainActivity(                val statusBarColor: Color = LibCo
         val intentFilter = IntentFilter()
         intentFilter.addAction(Intent.ACTION_TIME_TICK)
         minUpdateReceiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) {
+            override fun onReceive(                                            context: Context,
+                                                                                intent: Intent,
+            ) {
                 ops.async {
                     doEveryMinute()
                 }

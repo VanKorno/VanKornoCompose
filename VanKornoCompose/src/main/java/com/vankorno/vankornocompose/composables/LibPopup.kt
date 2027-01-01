@@ -31,7 +31,7 @@ import com.vankorno.vankornocompose.dp5
 import com.vankorno.vankornocompose.navig.Navig
 import com.vankorno.vankornocompose.navig.PopupOFF
 import com.vankorno.vankornocompose.navig.PopupState
-import com.vankorno.vankornocompose.theme_main.LibColor
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.MOD_W90
 import com.vankorno.vankornohelpers.values.LibLambdas.hideKeyboard
 
@@ -42,8 +42,8 @@ fun GreyPopup(                                           modifier: Modifier,
                                                       composables: @Composable ColumnScope.()->Unit,
 ) {
     LibPopupLayouts(modifier, scrType, 
-        LibColor.BlackScrim.color,
-        LibColor.Surface.color,
+        CColor.BlackScrim,
+        CColor.Surface,
         composables
     )
 }

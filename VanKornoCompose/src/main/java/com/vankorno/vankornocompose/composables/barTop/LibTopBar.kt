@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.unit.dp
-import com.vankorno.vankornohelpers.values.LibColors.GlassBlack
+import com.vankorno.vankornocompose.theme_main.CColor
 
 @Composable
 fun LibTopBarShadow(                                                            modifier: Modifier
@@ -18,7 +18,7 @@ fun LibTopBarShadow(                                                            
         modifier
             .height(12.dp)
             .background(
-                brush = Brush.verticalGradient(listOf(Color(GlassBlack), Color.Transparent)),
+                brush = Brush.verticalGradient(listOf(CColor.GlassBlack, Color.Transparent)),
                 shape = RectangleShape
             )
     ) {}

@@ -29,9 +29,9 @@ import com.vankorno.vankornohelpers.values.LibLambdas.showKeyboard
 
 
 @Composable
-fun LibMainScaffold(                              statusBarColor: Color = LibColor.BlackSurf.color,
-                                                      typography: Typography = Typography(),
-                                                         content: @Composable ()->Unit,
+fun LibMainScaffold(                                      statusBarColor: Color = CColor.Black,
+                                                              typography: Typography = Typography(),
+                                                                 content: @Composable ()->Unit,
 ) {
     LibMainTheme(
         statusBarColor = statusBarColor,
@@ -42,7 +42,7 @@ fun LibMainScaffold(                              statusBarColor: Color = LibCol
                 .windowInsetsPadding(
                     WindowInsets.systemBars.add(WindowInsets.ime)
                 ),
-            color = LibColor.Background.color
+            color = CColor.Background
         ) {
             KeyboardActions()
             

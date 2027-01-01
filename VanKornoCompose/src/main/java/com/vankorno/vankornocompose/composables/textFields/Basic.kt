@@ -25,9 +25,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import com.vankorno.vankornocompose.actions.applyIf
 import com.vankorno.vankornocompose.composables.text.LibText
+import com.vankorno.vankornocompose.theme_main.CColor
 import com.vankorno.vankornocompose.values.MOD_StandardTextField
 import com.vankorno.vankornocompose.vm.VmText
-import com.vankorno.vankornohelpers.values.LibColors.BlackT30
 import kotlinx.coroutines.launch
 
 
@@ -38,7 +38,7 @@ private fun HintText(                                                           
     LibText(
         text = text,
         size = fontSize,
-        color = Color(BlackT30)
+        color = CColor.BlackT30
     )
 }
 

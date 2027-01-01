@@ -10,11 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.vankorno.vankornocompose.theme_main.LibColor
-import com.vankorno.vankornohelpers.values.LibColors.WhiteTransp
+import com.vankorno.vankornocompose.theme_main.CColor
 
 @Composable
 fun LibTopBarIconBtn(                                                       enabled: Boolean,
@@ -41,9 +39,9 @@ fun LibTopBarIconBtn(                                                       enab
             modifier = Modifier.matchParentSize(),
             painter = painterResource(id = icon),
             tint =  if (enabled)
-                        LibColor.WhiteText.color
+                        CColor.WhiteText
                     else
-                        Color(WhiteTransp)
+                        CColor.WhiteTransp
             ,
             contentDescription = null
         )
