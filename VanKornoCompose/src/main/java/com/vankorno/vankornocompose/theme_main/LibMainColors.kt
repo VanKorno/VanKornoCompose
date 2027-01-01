@@ -49,6 +49,9 @@ object CColor {
     val GlassCyan = Color(IColor.GlassCyan)
     
     val BlackT30 = Color(IColor.BlackT30)
+    val BlackT90 = Color(IColor.BlackT90)
+    val GreyDark = Color(IColor.GreyDark)
+    val GreyText = Color(IColor.GreyText)
     val WhiteTransp = Color(IColor.WhiteTransp)
     val BtnColor = Color(IColor.BtnColor)
 }

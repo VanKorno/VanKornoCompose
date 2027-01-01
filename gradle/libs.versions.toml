@@ -11,7 +11,7 @@ composeBom = "2026.12.00"
 constraintlayoutCompose = "1.1.2"
 kotlinxCoroutines = "1.11.0"
 testManifest = "1.13.1"
-vankornoHelpers = "2.116"
+vankornoHelpers = "2.117"
 vankornoDB = "0.326"
 
 

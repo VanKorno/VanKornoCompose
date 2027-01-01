@@ -166,11 +166,3 @@ private fun OneTextField(                                               title: S
     content()
     Spa_______________cer()
 }
-
-
-
-
-
-
-
-
